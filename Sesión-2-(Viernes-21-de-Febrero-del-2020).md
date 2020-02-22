@@ -131,3 +131,23 @@ var listaNumeros = [2,3,4,5,6,7]
 let numerosMapeados = listaNumeros.map(miClosure) 
 print(numerosMapeados) 
 ~~~
+Otra forma de ponerlo es de esta forma
+~~~
+numerosMapeados = listaNumeros.map({(number: Int)-> Int in
+    let resultado = number * number
+    return resultado
+})
+~~~
+*in* identifica que lo siguiente que viene es un Cluser
+~~~
+numerosMapeados = listaNumeros.map({number in number * number})
+numerosMapeados = listaNumeros.map{number in number * number}
+numerosMapeados = listaNumeros.map{$0 * $0}
+~~~
+Las `$0` son parametros que recibe directamente de la función. 
+Los Clusers se ejecutan siempre en el **Stack**
+## Project
+View Controler 
+* Catalogo = Table view controler
+* Collection View Controller = Boletos
+* Galeria = Page View Controller
